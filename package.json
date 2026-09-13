@@ -1,0 +1,22 @@
+{
+  "name": "cyber-defender",
+  "version": "1.0.0",
+  "description": "Retro Cyber Defender Full-Stack Arcade Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "game",
+    "arcade",
+    "canvas",
+    "retro",
+    "html5",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}

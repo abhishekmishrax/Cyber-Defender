@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CYBER DEFENDER // Full-Stack Arcade Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Canvas Viewport -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+        <!-- Top HUD Overlay -->
+        <div id="hud" class="overlay-hud">
+            <div class="hud-item">
+                <span class="hud-label">SCORE</span>
+                <span id="scoreVal" class="hud-value neon-blue">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">SHIELD</span>
+                <div class="shield-bar-container">
+                    <div id="shieldBar" class="shield-bar-fill"></div>
+                </div>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">LIVES</span>
+                <span id="livesVal" class="hud-value neon-pink">♥♥♥</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">WAVE</span>
+                <span id="waveVal" class="hud-value neon-yellow">1</span>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen-overlay active">
+            <div class="screen-box glow-box">
+                <h1 class="glitch-title">CYBER DEFENDER</h1>
+                <p class="subtitle">RETRO ARCADE // FULL-STACK ENGINE</p>
+
+                <div class="instructions-card">
+                    <h3>HOW TO PLAY</h3>
+                    <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>Arrow Keys</kbd> to Move</p>
+                    <p><kbd>SPACE</kbd> or <kbd>Left Click</kbd> to Fire Blaster</p>
+                    <p><kbd>B</kbd> to Detonate Smart Bomb (when collected)</p>
+                    <p>Collect Power-Ups: 🛡️ Shield | ⚡ Triple Shot | 💣 Smart Bomb</p>
+                </div>
+
+                <div class="player-input-row">
+                    <label for="pilotNameInput">PILOT CALLSIGN:</label>
+                    <input type="text" id="pilotNameInput" maxlength="12" value="PILOT_ONE" spellcheck="false">
+                </div>
+
+                <button id="startBtn" class="cyber-btn pulse">ENGAGE MISSION</button>
+                <button id="viewLeaderboardBtn" class="cyber-btn secondary">VIEW LEADERBOARD</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameOverScreen" class="screen-overlay">
+            <div class="screen-box glow-box">
+                <h1 class="game-over-title neon-red">SYSTEM TERMINATED</h1>
+                <p class="final-stats">MISSION SUMMARY</p>
+                <div class="stats-summary">
+                    <div>Final Score: <span id="finalScoreVal" class="neon-blue">0</span></div>
+                    <div>Waves Cleared: <span id="finalWaveVal" class="neon-yellow">0</span></div>
+                    <div>Enemies Neutralized: <span id="finalKillsVal" class="neon-green">0</span></div>
+                </div>
+
+                <p id="submissionStatus" class="status-msg">Saving score to server...</p>
+
+                <div class="button-group">
+                    <button id="restartBtn" class="cyber-btn pulse">DEPLOY AGAIN</button>
+                    <button id="menuBtn" class="cyber-btn secondary">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Modal -->
+        <div id="leaderboardModal" class="screen-overlay">
+            <div class="screen-box glow-box wide-box">
+                <h2 class="neon-blue">GLOBAL TOP PILOTS</h2>
+                <div class="table-container">
+                    <table id="leaderboardTable">
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>CALLSIGN</th>
+                                <th>SCORE</th>
+                                <th>WAVE</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardBody">
+                            <tr><td colspan="5">Connecting to neural mainframe...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button id="closeLeaderboardBtn" class="cyber-btn secondary">RETURN</button>
+            </div>
+        </div>
+
+        <!-- Mobile Touch Controls Overlay -->
+        <div id="touchControls" class="touch-controls">
+            <div class="dpad">
+                <button class="touch-btn" id="btnUp">▲</button>
+                <div class="dpad-middle">
+                    <button class="touch-btn" id="btnLeft">◀</button>
+                    <button class="touch-btn" id="btnDown">▼</button>
+                    <button class="touch-btn" id="btnRight">▶</button>
+                </div>
+            </div>
+            <div class="action-btns">
+                <button class="touch-btn action-fire" id="btnFire">FIRE</button>
+                <button class="touch-btn action-bomb" id="btnBomb">BOMB</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
